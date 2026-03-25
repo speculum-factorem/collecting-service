@@ -7,6 +7,7 @@
 - Java 21, Spring Boot 3.2.5
 - PostgreSQL
 - Spring WebSocket (STOMP)
+- SpringDoc OpenAPI (Swagger UI)
 - Maven
 
 ## Быстрый старт
@@ -25,6 +26,34 @@ JAVA_HOME=/Users/maxim/Library/Java/JavaVirtualMachines/graalvm-ce-21.0.2/Conten
 ```
 
 Сервер стартует на `http://localhost:8080`.
+
+### 3. Запустить через Docker
+
+```bash
+docker build -t greenhouse-monitoring .
+
+docker run -p 8080:8080 \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/greenhouse \
+  -e SPRING_DATASOURCE_USERNAME=greenhouse \
+  -e SPRING_DATASOURCE_PASSWORD=greenhouse_password \
+  greenhouse-monitoring
+```
+
+---
+
+## Swagger UI
+
+После запуска сервера документация доступна по адресу:
+
+```
+http://localhost:8080/swagger-ui.html
+```
+
+Спецификация в формате OpenAPI JSON:
+
+```
+http://localhost:8080/v3/api-docs
+```
 
 ---
 
@@ -60,6 +89,7 @@ esp32:
 
 | Метод | URL | Описание |
 |-------|-----|----------|
+| `POST` | `/api/sensors/data` | Принять показания от ESP32 |
 | `GET` | `/api/sensors/{deviceId}/latest` | Последние показания устройства |
 | `GET` | `/api/sensors/{deviceId}/recent?minutes=30` | Данные за последние N минут |
 | `GET` | `/api/sensors/{deviceId}/history?page=0&size=50` | Постраничная история |
