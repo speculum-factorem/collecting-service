@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: mock-esp32
+
+mock:
+  device:
+    mac-address: "AA:BB:CC:DD:EE:FF"
+    firmware-version: "2.1.0"
+    # Базовые значения вокруг которых колеблются показания
+    base:
+      air-temperature: 24.0      # °C
+      soil-temperature: 19.5     # °C
+      leaf-temperature: 22.0     # °C
+      air-humidity: 68.0         # %
+      soil-moisture: 55.0        # %
+      co2-concentration: 900.0   # ppm
+      ph: 6.3                    # pH
+      ec: 2.2                    # mS/cm
+      water-flow-rate: 1.8       # л/мин
+      water-pressure: 2.1        # бар
+      water-level: 75.0          # %
+      outside-temperature: 12.0  # °C
+      outside-humidity: 65.0     # %
+      wind-speed: 2.5            # м/с
+
+logging:
+  level:
+    com.greenhouse.mock: DEBUG

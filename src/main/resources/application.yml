@@ -24,3 +24,14 @@ logging:
   level:
     com.greenhouse.monitoring: DEBUG
     org.springframework.web: INFO
+
+# ─── ESP32 Polling ────────────────────────────────────────────────────────────
+# Сервер периодически делает GET /sensor-data на каждое устройство из списка.
+# Добавь реальные IP адресов ESP32 или оставь mock-сервис для разработки.
+esp32:
+  poller:
+    enabled: true
+    interval-ms: 15000      # опрос каждые 15 секунд
+    devices:
+      - url: http://localhost:8081
+        name: MockESP32-Greenhouse1
